@@ -3,23 +3,21 @@ Install-Package Moq
 ```
 
 ```C#
-
-using System;
 using System.Collections.Generic;
 using System.Linq.Expressions;
-using System.Reactive.Disposables;
 using System.Threading;
 using System.Threading.Tasks;
-using Kafka.DotNet.ksqlDB.KSql.Linq;
-using Kafka.DotNet.ksqlDB.KSql.Linq.PullQueries;
-using Kafka.DotNet.ksqlDB.KSql.Query.Context;
-using Kafka.DotNet.ksqlDB.KSql.RestApi;
-using Kafka.DotNet.ksqlDB.KSql.RestApi.Parameters;
-using Kafka.DotNet.ksqlDB.Tests.Helpers;
+using ksqlDB.Api.Client.Tests.Helpers;
+using ksqlDB.RestApi.Client.KSql.Linq;
+using ksqlDB.RestApi.Client.KSql.Linq.PullQueries;
+using ksqlDB.RestApi.Client.KSql.Query.Context;
+using ksqlDB.RestApi.Client.KSql.RestApi;
+using ksqlDB.RestApi.Client.KSql.RestApi.Parameters;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
+
 
 namespace Kafka.DotNet.ksqlDB.Tests.Mocking
 {
