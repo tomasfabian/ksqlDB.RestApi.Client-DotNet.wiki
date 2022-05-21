@@ -3,7 +3,7 @@ You can use the built in SetBasicAuthCredentials for Basic http authentication (
 string userName = "fred";
 string password = "letmein";
 
-var options = ClassUnderTest.UseKSqlDb(@"http:\\localhost:8088")
+var options = new KSqlDbContextOptionsBuilder().UseKSqlDb(@"http:\\localhost:8088")
   .SetBasicAuthCredentials(userName, password)
   .Options;
 
