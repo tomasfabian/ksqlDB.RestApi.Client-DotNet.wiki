@@ -1,3 +1,32 @@
+### ksqlDB.RestApi.Client v >= 2.0.0
+From version 2.0.0 you can register arbitrary message handlers in the following manner:
+
+```C#
+internal class DebugHandler : System.Net.Http.DelegatingHandler
+{
+  protected override Task<System.Net.Http.HttpResponseMessage> SendAsync(
+    System.Net.Http.HttpRequestMessage request, CancellationToken cancellationToken)
+  {
+    System.Diagnostics.Debug.WriteLine($"Process request: {request.RequestUri}");
+
+    return base.SendAsync(request, cancellationToken);
+  }
+}
+
+public static void Configure(this IServiceCollection services, string ksqlDbUrl)
+{
+  services.AddDbContext<IKSqlDBContext, KSqlDBContext>(c =>
+  {
+    c.UseKSqlDb(ksqlDbUrl);
+
+    c.ReplaceHttpClient<IHttpClientFactory, ksqlDB.RestApi.Client.KSql.RestApi.Http.HttpClientFactory>(_ => { })
+      .AddHttpMessageHandler(_ => new DebugHandler());
+  });
+}
+```
+
+### ksqlDB.RestApi.Client v < 2.0.0
+  
 You can use the built in SetBasicAuthCredentials for Basic http authentication (v2.0.0):
 ```C#
 string userName = "fred";
