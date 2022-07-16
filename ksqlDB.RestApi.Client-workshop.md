@@ -24,7 +24,7 @@ The following example shows the `global.json` syntax:
 ```json
 {
   "sdk": {
-    "version": "5.0.407"
+    "version": "6.0.302"
   }
 }
 ```
@@ -45,6 +45,80 @@ dotnet add ksqlDB.RestApi.Client.Sensors package ksqlDB.RestApi.Client --version
 We prepared the basic structure of the solution and therefore we can open it now with Visual Studio:
 ```
 ./SensorsStreamProcessor.sln
+```
+
+# Register the KsqlDbContext
+
+Add 2 new folders KSqlDb and Data where we want to place all our database related code.
+
+
+```bash
+mkdir KSqlDB.RestApi.Client.Sensors/KSqlDb
+mkdir KSqlDB.RestApi.Client.Sensors/Models
+```
+
+Add a new file `Sensor.cs` in the Models directory using the following code:
+```C#
+namespace ksqlDB.RestApi.Client.Sensors.Models;
+
+public record Sensor
+{
+  public int Id { get; set; }
+
+  public string Title { get; set; } = null!;
+}
+```
+
+and a file named `SensorsKSqlDbContext.cs` in the KSqldb directory using the following code:
+```C#
+using ksqlDB.RestApi.Client.KSql.Linq;
+using ksqlDB.RestApi.Client.KSql.Query.Context;
+using ksqlDB.RestApi.Client.WorkerService.Models;
+
+namespace ksqlDB.RestApi.Client.WorkerService.ksqlDB;
+
+internal class MoviesKSqlDbContext : KSqlDBContext, IMoviesKSqlDbContext
+{
+  public MoviesKSqlDbContext(string ksqlDbUrl, ILoggerFactory loggerFactory = null)
+    : base(ksqlDbUrl, loggerFactory)
+  {
+  }
+
+  public MoviesKSqlDbContext(KSqlDBContextOptions contextOptions, ILoggerFactory loggerFactory = null)
+    : base(contextOptions, loggerFactory)
+  {
+  }
+
+  public IQbservable<Movie> Movies => CreateQueryStream<Movie>();
+}
+```
+
+`SensorsKSqlDbContext` can be registered now with the `IServiceCollection`. Open `Program.cs` file and edit it with the bellow code:
+```C#
+using ksqlDB.RestApi.Client.Sensors;
+using ksqlDB.RestApi.Client.KSql.Query.Options;
+using ksqlDb.RestApi.Client.DependencyInjection;
+using ksqlDB.RestApi.Client.Sensors.KSqlDb;
+
+IHost host = Host.CreateDefaultBuilder(args)
+    .ConfigureServices(services =>
+    {
+      var ksqlDbUrl = @"http:\\localhost:8088";
+
+      services.AddDbContext<ISensorsKSqlDbContext, SensorsKSqlDbContext>(
+        options =>
+        {
+          var setupParameters = options.UseKSqlDb(ksqlDbUrl);
+
+          setupParameters.SetAutoOffsetReset(AutoOffsetReset.Earliest);
+
+        }, ServiceLifetime.Transient);
+
+      services.AddHostedService<Worker>();
+    })
+    .Build();
+
+await host.RunAsync();
 ```
 
 **TODO: continue**
