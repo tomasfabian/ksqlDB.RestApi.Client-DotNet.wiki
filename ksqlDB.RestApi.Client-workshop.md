@@ -63,9 +63,11 @@ namespace ksqlDB.RestApi.Client.Sensors.Models;
 
 public record Sensor
 {
-  public int Id { get; set; }
+  public int Id { get; init; }
 
-  public string Title { get; set; } = null!;
+  public string Name { get; init; } = null!;
+
+  public bool IsAvailable { get; init; }
 }
 ```
 
@@ -120,6 +122,14 @@ IHost host = Host.CreateDefaultBuilder(args)
 
 await host.RunAsync();
 ```
+
+We are now ready to prepare our first KSqlDb push query:
+Replace the content of the `Worker.cs` class with the following code:
+```C#
+
+```
+
+[Create a local KSqlDb server](https://ksqldb.io/quickstart.html) with Docker-desktop or use your existing cluster.
 
 **TODO: continue**
 
