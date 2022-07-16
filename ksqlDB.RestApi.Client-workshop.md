@@ -11,19 +11,8 @@ cd ksqlDB.RestApi.Client.Sensors
 ```
 
 Add a `nuget.config` file in the root of your project repository:
-```xml
-<?xml version="1.0" encoding="utf-8"?>
-<configuration>
-	<packageSources>
-		<add key="nuget.org" value="https://api.nuget.org/v3/index.json" protocolVersion="3" />
-	</packageSources>
-
-	<packageSourceMapping>
-		<packageSource key="nuget.org">
-			<package pattern="*" />
-		</packageSource>
-	</packageSourceMapping>
-</configuration>
+```powershell
+dotnet new nugetconfig
 ```
 
 In case that you don't have installed the latest .NET preview version add a `global.json` file with an overridden sdk version of your joyce:
