@@ -15,7 +15,7 @@ Add a `nuget.config` file in the root of your project repository:
 dotnet new nugetconfig
 ```
 
-In case that you don't have installed the latest .NET preview version add a `global.json` file with an overridden sdk version of your joyce:
+In case that you don't have installed the latest .NET preview version add a `global.json` file with an overridden sdk version of your choice:
 ```bash
 dotnet --list-sdks
 ```
@@ -47,15 +47,11 @@ We prepared the basic structure of the solution and therefore we can open it now
 ./SensorsStreamProcessor.sln
 ```
 
+**Note:** most of the above mentioned commands could have been achieved directly from Visual Studio.
+
 # Register the KsqlDbContext
 
-Add 2 new folders KSqlDb and Data where we want to place all our database related code.
-
-
-```bash
-mkdir KSqlDB.RestApi.Client.Sensors/KSqlDb
-mkdir KSqlDB.RestApi.Client.Sensors/Models
-```
+Add 2 new folders named KSqlDb and Data where we want to place all our database related code. In VS right click the project with name `KSqlDB.RestApi.Client.Sensors` and select Add->New Folder.
 
 Add a new file `Sensor.cs` in the Models directory using the following code:
 ```C#
@@ -71,27 +67,32 @@ public record Sensor
 }
 ```
 
-and a file named `SensorsKSqlDbContext.cs` in the KSqldb directory using the following code:
+Next add a file named `SensorsKSqlDbContext.cs` in the KSqlDb directory using the following code:
 ```C#
 using ksqlDB.RestApi.Client.KSql.Linq;
 using ksqlDB.RestApi.Client.KSql.Query.Context;
-using ksqlDB.RestApi.Client.WorkerService.Models;
+using ksqlDB.RestApi.Client.Sensors.Models;
 
-namespace ksqlDB.RestApi.Client.WorkerService.ksqlDB;
+namespace ksqlDB.RestApi.Client.Sensors.KSqlDb;
 
-internal class MoviesKSqlDbContext : KSqlDBContext, IMoviesKSqlDbContext
+internal interface ISensorsKSqlDbContext : IKSqlDBContext
 {
-  public MoviesKSqlDbContext(string ksqlDbUrl, ILoggerFactory loggerFactory = null)
+  IQbservable<Sensor> Sensors { get; }
+}
+
+internal class SensorsKSqlDbContext : KSqlDBContext, ISensorsKSqlDbContext
+{
+  public SensorsKSqlDbContext(string ksqlDbUrl, ILoggerFactory? loggerFactory = null) 
     : base(ksqlDbUrl, loggerFactory)
   {
   }
 
-  public MoviesKSqlDbContext(KSqlDBContextOptions contextOptions, ILoggerFactory loggerFactory = null)
+  public SensorsKSqlDbContext(KSqlDBContextOptions contextOptions, ILoggerFactory? loggerFactory = null) 
     : base(contextOptions, loggerFactory)
   {
   }
 
-  public IQbservable<Movie> Movies => CreateQueryStream<Movie>();
+  public IQbservable<Sensor> Sensors => CreateQueryStream<Sensor>();
 }
 ```
 
@@ -114,7 +115,7 @@ IHost host = Host.CreateDefaultBuilder(args)
 
           setupParameters.SetAutoOffsetReset(AutoOffsetReset.Earliest);
 
-        }, ServiceLifetime.Transient);
+        }, ServiceLifetime.Transient, restApiLifetime: ServiceLifetime.Transient);
 
       services.AddHostedService<Worker>();
     })
@@ -124,8 +125,7 @@ await host.RunAsync();
 ```
 
 # Create a worker with a ksqldb push query
-We are now ready to prepare our first KSqlDb push query:
-Replace the content of the `Worker.cs` class with the following code:
+We are now ready to prepare our first KSqlDb push query. Replace the content of the `Worker.cs` class with the following code:
 ```C#
 using ksqlDB.RestApi.Client.KSql.Linq;
 using ksqlDB.RestApi.Client.KSql.RestApi;
