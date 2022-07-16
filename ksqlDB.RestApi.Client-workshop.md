@@ -123,6 +123,7 @@ IHost host = Host.CreateDefaultBuilder(args)
 await host.RunAsync();
 ```
 
+# Create a worker with a ksqldb push query
 We are now ready to prepare our first KSqlDb push query:
 Replace the content of the `Worker.cs` class with the following code:
 ```C#
@@ -191,6 +192,6 @@ internal class Worker : IHostedService
 
 [Create a local KSqlDb server](https://ksqldb.io/quickstart.html) with Docker-desktop or use your existing cluster.
 
-**TODO: continue**
+Run the application by pressing F5 in Visual Studio. The application will try to create a sensors stream and subscribe to it.
 
 Congratulations! You've just successfully created your stream processor with ksqlDB.RestApi.Client.
