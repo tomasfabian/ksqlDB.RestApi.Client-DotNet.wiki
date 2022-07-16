@@ -39,7 +39,7 @@ dotnet sln add ksqlDB.RestApi.Client.Sensors
 Add a reference to the ksqlDB.RestApi.Client NuGet package.
 
 ```bash
-dotnet add ksqlDB.RestApi.Client.Sensors package ksqlDB.RestApi.Client --version 2.1.3
+dotnet add ksqlDB.RestApi.Client.Sensors package ksqlDB.RestApi.Client --version 2.1.4
 ```
 
 We prepared the basic structure of the solution and therefore we can open it now with Visual Studio:
@@ -126,7 +126,67 @@ await host.RunAsync();
 We are now ready to prepare our first KSqlDb push query:
 Replace the content of the `Worker.cs` class with the following code:
 ```C#
+using ksqlDB.RestApi.Client.KSql.Linq;
+using ksqlDB.RestApi.Client.KSql.RestApi;
+using ksqlDB.RestApi.Client.KSql.RestApi.Statements;
+using ksqlDB.RestApi.Client.Sensors.KSqlDb;
+using ksqlDB.RestApi.Client.Sensors.Models;
 
+namespace ksqlDB.RestApi.Client.Sensors;
+
+internal class Worker : IHostedService
+{
+  private readonly ISensorsKSqlDbContext kSqlDbContext;
+  private readonly IKSqlDbRestApiClient kSqlDbRestApiClient;
+  private readonly ILogger<Worker> logger;
+
+  public Worker(ISensorsKSqlDbContext kSqlDbContext, IKSqlDbRestApiClient kSqlDbRestApiClient, ILogger<Worker> logger)
+  {
+    this.kSqlDbContext = kSqlDbContext;
+    this.kSqlDbRestApiClient = kSqlDbRestApiClient;
+    this.logger = logger;
+  }
+
+  public async Task StartAsync(CancellationToken cancellationToken)
+  {
+    logger.LogInformation("Worker started at: {time}", DateTimeOffset.Now);
+    
+    EntityCreationMetadata metadata = new()
+    {
+      KafkaTopic = nameof(Sensor),
+      Partitions = 3,
+      Replicas = 1
+    };
+
+    var httpResponseMessage = await kSqlDbRestApiClient.CreateStreamAsync<Sensor>(metadata, ifNotExists: true, cancellationToken: cancellationToken).ConfigureAwait(false);
+   
+    SubscribeToSensors();
+  }
+
+  private IDisposable subscription = null!;
+
+  private void SubscribeToSensors()
+  {
+    subscription = kSqlDbContext.Sensors
+      .Where(c => c.IsAvailable)
+      .Subscribe(onNext: sensor =>
+      {
+        Console.WriteLine($"{nameof(Sensor)}: {sensor.Id} - {sensor.Name}");
+        Console.WriteLine();
+      }, onError: error => { Console.WriteLine($"Exception: {error.Message}"); }, onCompleted: () => Console.WriteLine("Completed"));
+  }
+
+  public Task StopAsync(CancellationToken cancellationToken)
+  {
+    logger.LogInformation("Stopping.");
+
+    using (subscription)
+    {
+    }
+
+    return Task.CompletedTask;
+  }
+}
 ```
 
 [Create a local KSqlDb server](https://ksqldb.io/quickstart.html) with Docker-desktop or use your existing cluster.
