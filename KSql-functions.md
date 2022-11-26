@@ -20,3 +20,32 @@ SIGN(Amount)
 
 ROUND(Amount, 3)
 ```
+
+
+### Date and time functions
+#### DATETOSTRING (v0.4.0)
+```C#
+int epochDays = 18672;
+string format = "yyyy-MM-dd";
+
+Expression<Func<Tweet, string>> expression = _ => KSqlFunctions.Instance.DateToString(epochDays, format);
+```
+Generated KSQL:
+```KSQL
+DATETOSTRING(18672, 'yyyy-MM-dd')
+```
+
+#### TIMESTAMPTOSTRING (v0.4.0)
+```C#
+new KSqlDBContext(ksqlDbUrl).CreateQueryStream<Movie>()
+  .Select(c => K.Functions.TimestampToString(c.RowTime, "yyyy-MM-dd''T''HH:mm:ssX"))
+```
+
+Generated KSQL:
+```KSQL
+SELECT DATETOSTRING(1613503749145, 'yyyy-MM-dd''T''HH:mm:ssX')
+FROM tweets EMIT CHANGES;
+```
+
+#### date and time scalar functions (v0.4.0)
+[Date and time](https://docs.ksqldb.io/en/latest/developer-guide/ksqldb-reference/scalar-functions/#date-and-time)
