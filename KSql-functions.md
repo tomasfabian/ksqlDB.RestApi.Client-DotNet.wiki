@@ -96,3 +96,8 @@ Generated KSQL:
 SELECT ENTRIES(MAP('a' := 'value'), True) Entries 
 FROM movies_test EMIT CHANGES;
 ```
+
+### Concat (v1.1.0)
+```C#
+Expression<Func<Tweet, string>> expression = c => K.Functions.Concat(c.Message, "_Value");
+```
