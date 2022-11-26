@@ -49,3 +49,33 @@ FROM tweets EMIT CHANGES;
 
 #### date and time scalar functions (v0.4.0)
 [Date and time](https://docs.ksqldb.io/en/latest/developer-guide/ksqldb-reference/scalar-functions/#date-and-time)
+
+### Entries (v0.5.0)
+```C#
+bool sorted = true;
+      
+var subscription = new KSqlDBContext(@"http:\\localhost:8088")
+  .CreateQueryStream<Movie>()
+  .Select(c => new
+  {
+    Entries = KSqlFunctions.Instance.Entries(new Dictionary<string, string>()
+    {
+      {"a", "value"}
+    }, sorted)
+  })
+  .Subscribe(c =>
+  {
+    foreach (var entry in c.Entries)
+    {
+      var key = entry.K;
+
+      var value = entry.V;
+    }
+  }, error => {});
+```
+
+Generated KSQL:
+```KSQL
+SELECT ENTRIES(MAP('a' := 'value'), True) Entries 
+FROM movies_test EMIT CHANGES;
+```
