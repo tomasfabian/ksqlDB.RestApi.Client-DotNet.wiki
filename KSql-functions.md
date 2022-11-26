@@ -1,3 +1,20 @@
+### LPad, RPad, Trim, Substring (v0.2.0)
+```C#
+using ksqlDB.RestApi.Client.KSql.Query.Functions;
+
+Expression<Func<Tweet, string>> expression1 = c => KSql.Functions.LPad(c.Message, 8, "x");
+Expression<Func<Tweet, string>> expression2 = c => KSql.Functions.RPad(c.Message, 8, "x");
+Expression<Func<Tweet, string>> expression3 = c => KSql.Functions.Trim(c.Message);
+Expression<Func<Tweet, string>> expression4 = c => K.Functions.Substring(c.Message, 2, 3);
+```
+KSQL
+```KSQL
+LPAD(Message, 8, 'x')
+RPAD(Message, 8, 'x')
+TRIM(Message)
+Substring(Message, 2, 3)
+```
+
 ### Numeric functions - Abs, Ceil, Floor, Random, Sign, Round (v0.3.0)
 ```C#
 Expression<Func<Tweet, double>> expression1 = c => K.Functions.Abs(c.Amount);
