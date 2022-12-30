@@ -49,7 +49,7 @@ We prepared the basic structure of the solution and therefore we can open it now
 
 **Note:** most of the above mentioned commands could have been achieved directly from Visual Studio.
 
-# Register the KsqlDbContext
+# Register the KSqlDbContext
 
 Add 2 new folders named KSqlDb and Data where we want to place all our database related code. In VS right click the project with name `KSqlDB.RestApi.Client.Sensors` and select Add->New Folder.
 
