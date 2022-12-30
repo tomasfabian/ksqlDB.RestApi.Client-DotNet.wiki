@@ -51,7 +51,7 @@ We prepared the basic structure of the solution and therefore we can open it now
 
 # Register the KSqlDbContext
 
-Add 2 new folders named KSqlDb and Data where we want to place all our database related code. In VS right click the project with name `KSqlDB.RestApi.Client.Sensors` and select Add->New Folder.
+Add 2 new folders named KSqlDb and Models where we want to place all our database related code. In VS right click the project with name `KSqlDB.RestApi.Client.Sensors` and select Add->New Folder.
 
 Add a new file `Sensor.cs` in the Models directory using the following code:
 ```C#
