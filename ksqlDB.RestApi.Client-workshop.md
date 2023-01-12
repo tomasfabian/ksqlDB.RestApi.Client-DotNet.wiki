@@ -170,11 +170,14 @@ internal class Worker : IHostedService
   {
     subscription = kSqlDbContext.Sensors
       .Where(c => c.IsAvailable)
-      .Subscribe(onNext: sensor =>
-      {
-        Console.WriteLine($"{nameof(Sensor)}: {sensor.Id} - {sensor.Name}");
-        Console.WriteLine();
-      }, onError: error => { Console.WriteLine($"Exception: {error.Message}"); }, onCompleted: () => Console.WriteLine("Completed"));
+      .Subscribe(
+          onNext: sensor =>
+          {
+            Console.WriteLine($"{nameof(Sensor)}: {sensor.Id} - {sensor.Name}");
+            Console.WriteLine();
+          },
+          onError: error => { Console.WriteLine($"Exception: {error.Message}"); },
+          onCompleted: () => Console.WriteLine("Completed"));
   }
 
   public Task StopAsync(CancellationToken cancellationToken)
