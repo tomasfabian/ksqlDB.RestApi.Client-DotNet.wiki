@@ -51,11 +51,11 @@ We prepared the basic structure of the solution and therefore we can open it now
 
 # Register the KSqlDbContext
 
-Add 2 new folders named KSqlDb and Models where we want to place all our database related code. In VS right click the project with name `KSqlDB.RestApi.Client.Sensors` and select Add->New Folder.
+Add 2 new folders named `KSqlDb` and `Model` where we want to place all our database related code. In VS right click the project with name `KSqlDB.RestApi.Client.Sensors` and select Add->New Folder.
 
-Add a new file `Sensor.cs` in the Models directory using the following code:
+Add a new file `Sensor.cs` in the Model directory using the following code:
 ```C#
-namespace ksqlDB.RestApi.Client.Sensors.Models;
+namespace ksqlDB.RestApi.Client.Sensors.Model;
 
 public record Sensor
 {
@@ -67,11 +67,11 @@ public record Sensor
 }
 ```
 
-Next add a file named `SensorsKSqlDbContext.cs` in the KSqlDb directory using the following code:
+Next add a file named `SensorsKSqlDbContext.cs` in the `KSqlDb` directory using the following code:
 ```C#
 using ksqlDB.RestApi.Client.KSql.Linq;
 using ksqlDB.RestApi.Client.KSql.Query.Context;
-using ksqlDB.RestApi.Client.Sensors.Models;
+using ksqlDB.RestApi.Client.Sensors.Model;
 
 namespace ksqlDB.RestApi.Client.Sensors.KSqlDb;
 
@@ -131,7 +131,7 @@ using ksqlDB.RestApi.Client.KSql.Linq;
 using ksqlDB.RestApi.Client.KSql.RestApi;
 using ksqlDB.RestApi.Client.KSql.RestApi.Statements;
 using ksqlDB.RestApi.Client.Sensors.KSqlDb;
-using ksqlDB.RestApi.Client.Sensors.Models;
+using ksqlDB.RestApi.Client.Sensors.Model;
 
 namespace ksqlDB.RestApi.Client.Sensors;
 
@@ -194,4 +194,4 @@ internal class Worker : IHostedService
 
 Run the application by pressing F5 in Visual Studio. The application will try to create a sensors stream and subscribe to it.
 
-Congratulations! You've just successfully created your stream processor with ksqlDB.RestApi.Client.
+Congratulations! You've just successfully created your stream processor with **ksqlDB.RestApi.Client**.
