@@ -39,7 +39,7 @@ dotnet sln add ksqlDB.RestApi.Client.Sensors
 Add a reference to the ksqlDB.RestApi.Client NuGet package.
 
 ```bash
-dotnet add ksqlDB.RestApi.Client.Sensors package ksqlDB.RestApi.Client --version 2.1.4
+dotnet add ksqlDB.RestApi.Client.Sensors package ksqlDB.RestApi.Client --version 2.6.0
 ```
 
 We prepared the basic structure of the solution and therefore we can open it now with Visual Studio:
