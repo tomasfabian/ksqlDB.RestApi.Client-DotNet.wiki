@@ -77,11 +77,6 @@ using ksqlDB.RestApi.Client.Sensors.Model;
 
 namespace ksqlDB.RestApi.Client.Sensors.KSqlDb;
 
-internal interface ISensorsKSqlDbContext : IKSqlDBContext
-{
-  IQbservable<Sensor> Sensors { get; }
-}
-
 internal class SensorsKSqlDbContext : KSqlDBContext, ISensorsKSqlDbContext
 {
   public SensorsKSqlDbContext(string ksqlDbUrl, ILoggerFactory? loggerFactory = null) 
@@ -95,6 +90,21 @@ internal class SensorsKSqlDbContext : KSqlDBContext, ISensorsKSqlDbContext
   }
 
   public IQbservable<Sensor> Sensors => CreateQueryStream<Sensor>();
+}
+```
+
+Extracting an interface from the `KSqlDBContext` class can provide several benefits in your application's design and development process:
+
+- Abstraction and Loose Coupling: By defining an interface for `KSqlDBContext`, you create an abstraction layer that allows you to decouple the code that depends on `KSqlDBContext` from its concrete implementation. This promotes loose coupling, making it easier to swap out implementations or [mock the behavior](https://github.com/tomasfabian/ksqlDB.RestApi.Client-DotNet/wiki/How-to-mock-IKSqlDbContext) of the `KSqlDBContext` during testing.
+
+- Testability: By extracting an interface, you enable easier **unit testing**. You can create mock or stub implementations of the interface to simulate the behavior of the `KSqlDBContext` without needing a real connection to `ksqlDB`. This allows for more isolated and focused testing of the dependent code.
+
+- Dependency Inversion: By depending on the interface rather than the concrete implementation, you adhere to the **Dependency Inversion Principle**. This principle promotes dependencies on abstractions rather than concrete implementations, which leads to more flexible and maintainable code.
+
+```C#
+internal interface ISensorsKSqlDbContext : IKSqlDBContext
+{
+  IQbservable<Sensor> Sensors { get; }
 }
 ```
 
