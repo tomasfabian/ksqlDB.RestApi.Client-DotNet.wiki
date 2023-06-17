@@ -84,6 +84,8 @@ internal class HttpClientFactoryWithBearerAuth : IHttpClientFactory
 
 ```
 
+`IHttpClientFactory` is a factory interface that simplifies the management and configuration of `HttpClient` instances within an application.
+
 Override the registration of `IHttpClientFactory`:
 ```C#
 public class KSqlDBContextWithAuth : KSqlDBContext
