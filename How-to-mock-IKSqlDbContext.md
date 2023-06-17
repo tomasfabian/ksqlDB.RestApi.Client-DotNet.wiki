@@ -180,3 +180,7 @@ The class being tested is implemented with the following code:
     public int Key { get; set; }
   }
 ```
+
+Congratulations on your testing endeavor! I wish you a successful and fruitful testing process. May your tests be comprehensive, your results insightful, and your software robust.
+
+Happy testing!
