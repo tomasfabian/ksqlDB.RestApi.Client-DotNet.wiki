@@ -8,8 +8,10 @@ Install the Moq NuGet package: Make sure you have the Moq package installed in y
 Install-Package Moq
 ```
 
-Create the mock object: In your unit test, create an instance of the `Mock<IKSqlDbContext>` class from Moq and assign it to a variable. This will represent your mock object.
+The "Extract and Override" unit test pattern is a technique used to test code that has dependencies on external systems or resources. It allows you to isolate the code under test by extracting and overriding dependencies, replacing them with controlled substitutes or mocks.
 
+Within your test setup or configuration, override the actual dependency used by the code under test with your substitute or mock implementation:
+ 
 ```C#
 using System.Collections.Generic;
 using System.Linq.Expressions;
@@ -49,6 +51,8 @@ namespace Kafka.DotNet.ksqlDB.Tests.Mocking
   }
 }
 ```
+
+Create the mock object: In your unit test, create an instance of the `Mock<IKSqlDbContext>` class from Moq and assign it to a variable. This will represent your mock object.
 
 Set up mock behavior: Use the `Setup` method provided by Moq to define the behavior of the methods in the `IKSqlDbContext` interface that you want to mock. You can specify the return values or configure any other desired behavior.
 
