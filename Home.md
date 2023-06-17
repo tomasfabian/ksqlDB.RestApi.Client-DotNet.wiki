@@ -23,8 +23,8 @@ Install with NuGet package manager:
 Install-Package ksqlDB.RestApi.Client
 ```
 
-//Program.cs
 ```C#
+//Program.cs
 using ksqlDb.RestApi.Client.DependencyInjection;
 using ksqlDB.RestApi.Client.WorkerService;
 using ksqlDB.RestApi.Client.WorkerService.ksqlDB;
@@ -50,8 +50,8 @@ IHost host = Host.CreateDefaultBuilder(args)
 await host.RunAsync();
 ```
 
-//Worker.cs
 ```C#
+//Worker.cs
 using System.Reactive.Linq;
 using ksqlDB.RestApi.Client.KSql.Linq;
 using ksqlDB.RestApi.Client.WorkerService.ksqlDB;
@@ -105,8 +105,8 @@ public class Worker : IHostedService //BackgroundService
 }
 ```
 
-//MoviesKSqlDbContext.cs
 ```C#
+//MoviesKSqlDbContext.cs
 using ksqlDB.RestApi.Client.KSql.Linq;
 using ksqlDB.RestApi.Client.KSql.Query.Context;
 using ksqlDB.RestApi.Client.WorkerService.Models;
@@ -134,8 +134,8 @@ public interface IMoviesKSqlDbContext : IKSqlDBContext
 }
 ```
 
-//Movie.cs
 ```C#
+//Movie.cs
 using ksqlDB.RestApi.Client.KSql.Query;
 
 namespace ksqlDB.RestApi.Client.WorkerService.Models;
