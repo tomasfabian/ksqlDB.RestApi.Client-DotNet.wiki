@@ -67,6 +67,8 @@ public record Sensor
 }
 ```
 
+In the `KSqlDB.RestApi.Client` library, the `KSqlDBContext` class provides a convenient way to interact with `ksqlDB` and execute queries. The `CreateQueryStream` method of `KSqlDBContext` is used to create a continuous query stream that allows you to receive real-time updates from `ksqlDB` as the query results change.
+
 Next, add a file named `SensorsKSqlDbContext.cs` in the 'KSqlDb' directory using the following code:
 ```C#
 using ksqlDB.RestApi.Client.KSql.Linq;
@@ -95,6 +97,8 @@ internal class SensorsKSqlDbContext : KSqlDBContext, ISensorsKSqlDbContext
   public IQbservable<Sensor> Sensors => CreateQueryStream<Sensor>();
 }
 ```
+
+The `Host.CreateDefaultBuilder` method is a convenient way to create a default `IHostBuilder` instance. It sets up a basic host configuration with sensible defaults, allowing you to quickly bootstrap your application.
 
 `SensorsKSqlDbContext` can be registered now with the `IServiceCollection`. Open `Program.cs` file and edit it with the below code:
 ```C#
