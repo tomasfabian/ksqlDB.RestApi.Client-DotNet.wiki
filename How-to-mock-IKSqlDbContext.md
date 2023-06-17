@@ -1,6 +1,14 @@
+The .NET `Moq` isolation framework is a popular library used for creating and working with **mock objects** in unit testing scenarios. It provides a simple and intuitive API for defining and configuring mock objects, allowing developers to simulate the dependencies and behavior of external components during testing.
+
+To mock the `IKSqlDbContext` interface from the `ksqlDB.RestApi.Client` library using **Moq**, you can follow these steps:
+
+Install the Moq NuGet package: Make sure you have the Moq package installed in your .NET project. You can install it using the NuGet Package Manager or by running the following command in the Package Manager Console:
+
 ```
 Install-Package Moq
 ```
+
+Create the mock object: In your unit test, create an instance of the `Mock<IKSqlDbContext>` class from Moq and assign it to a variable. This will represent your mock object.
 
 ```C#
 using System.Collections.Generic;
@@ -17,7 +25,6 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using Moq;
-
 
 namespace Kafka.DotNet.ksqlDB.Tests.Mocking
 {
@@ -40,7 +47,14 @@ namespace Kafka.DotNet.ksqlDB.Tests.Mocking
       base.OnConfigureServices(serviceCollection, contextOptions);
     }
   }
+}
+```
 
+Set up mock behavior: Use the `Setup` method provided by Moq to define the behavior of the methods in the `IKSqlDbContext` interface that you want to mock. You can specify the return values or configure any other desired behavior.
+
+Verify interactions (optional): After executing the test operations, you can use Moq's verification methods to assert that specific methods on the mock object were called with expected arguments. This helps ensure the correct interaction between your tested code and the `IKSqlDbContext` mock object.
+
+```C#
   [TestClass]
   public class KSqlDbTests
   {
@@ -120,6 +134,14 @@ namespace Kafka.DotNet.ksqlDB.Tests.Mocking
     }
   }
 
+```
+
+By following these steps, you can create a mock object of `IKSqlDbContext` or any other related interfaces using `Moq` and define the desired behavior for your unit tests. This allows you to **isolate your code** under test and simulate interactions with the `ksqlDB.RestApi.Client` library.
+
+
+The class being tested is implemented with the following code:
+
+```C#
   public interface IKSqlDb
   {
     Task<ElasticSearchEvent> GetByIdAsync(int id);
@@ -157,5 +179,4 @@ namespace Kafka.DotNet.ksqlDB.Tests.Mocking
   {
     public int Key { get; set; }
   }
-}
 ```
