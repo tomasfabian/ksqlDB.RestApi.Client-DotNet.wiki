@@ -51,7 +51,7 @@ We prepared the basic structure of the solution and therefore we can open it now
 
 # Register the KSqlDbContext
 
-Add 2 new folders named 'KSqlDb' and 'Model' where we want to place all our database-related code. In Visual Studio right-click the project with the name `KSqlDB.RestApi.Client.Sensors` and select Add->New Folder.
+Add two new folders named 'KSqlDb' and 'Model' where we want to place all our database-related code. In Visual Studio right-click the project with the name `KSqlDB.RestApi.Client.Sensors` and select Add->New Folder.
 
 Add a new file `Sensor.cs` in the 'Model' directory using the following code:
 ```C#
@@ -124,7 +124,8 @@ IHost host = Host.CreateDefaultBuilder(args)
 await host.RunAsync();
 ```
 
-# Create a worker with a ksqlDB push query
+In this example, the 'Worker' class implements the `IHostedService` interface. It performs an asynchronous operation to create a stream and then **subscribes** to it.
+
 We can now proceed to set up our initial `ksqlDB`push query. Simply replace the code within the `Worker.cs` class with the following snippet:
 
 ```C#
@@ -193,6 +194,10 @@ internal class Worker : IHostedService
   }
 }
 ```
+
+The `StopAsync` method in the `IHostedService` interface of .NET is responsible for gracefully stopping the hosted service. It is called when the application is shutting down or when the service needs to be stopped due to certain conditions.
+
+## Try it out
 
 [Create a local KSqlDb server](https://ksqldb.io/quickstart.html) with Docker-desktop or use your existing cluster.
 
