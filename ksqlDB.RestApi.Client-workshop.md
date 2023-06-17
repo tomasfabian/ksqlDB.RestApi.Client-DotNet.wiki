@@ -4,9 +4,9 @@
 - Visual Studio 2022
 - .NET 5.0 or higher
 
-Hosted services provide a way to encapsulate background operations and have them managed by the hosting environment in a structured and controlled manner. It enables the execution of asynchronous tasks alongside the main application logic, contributing to the overall responsiveness and efficiency of the application.
+**Hosted services** provide a way to encapsulate background operations and have them managed by the hosting environment in a structured and controlled manner. It enables the execution of asynchronous tasks alongside the main application logic, contributing to the overall responsiveness and efficiency of the application.
 
-To develop a streaming microservice that runs as an `IHostedService`, providing continuous event streaming using a streaming platform or technology, we will employ the `ksqlDB.RestApi.Client` library. This microservice takes advantage of the `IHostedService` interface in .NET to handle the lifecycle management of the microservice within the hosting environment.
+To develop a **streaming microservice** that runs as an `IHostedService`, providing continuous event streaming using a streaming platform or technology, we will employ the `ksqlDB.RestApi.Client` library. The microservice we will create takes advantage of the `IHostedService` interface in .NET to handle the lifecycle management of the microservice within the hosting environment.
 
 1. create a new solution and worker service project
 ```bash
@@ -51,7 +51,7 @@ We prepared the basic structure of the solution and therefore we can open it now
 ./SensorsStreamProcessor.sln
 ```
 
-**Note:** Most of the above-mentioned commands could have been achieved directly from Visual Studio.
+**Note:** Many of the commands mentioned above could have been executed directly within Visual Studio.
 
 # Register the KSqlDbContext
 
@@ -142,7 +142,7 @@ IHost host = Host.CreateDefaultBuilder(args)
 await host.RunAsync();
 ```
 
-In this example, the 'Worker' class implements the `IHostedService` interface. It performs an asynchronous operation to create a stream and then **subscribes** to it.
+In this example, the 'Worker' class implements the `IHostedService` interface. It performs an asynchronous operation to create a `ksqlDB` stream and then **subscribes** to it.
 
 We can now proceed to set up our initial `ksqlDB`push query. Simply replace the code within the `Worker.cs` class with the following snippet:
 
