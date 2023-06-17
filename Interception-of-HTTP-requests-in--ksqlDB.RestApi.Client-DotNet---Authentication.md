@@ -27,6 +27,8 @@ public static void Configure(this IServiceCollection services, string ksqlDbUrl)
 }
 ```
 
+The `System.Net.Http.DelegatingHandler` class is a fundamental component of the `System.Net.Http` namespace in .NET. It serves as a base class for creating custom message handlers that can intercept and modify HTTP requests and responses in the .NET `HttpClient` pipeline.
+
 ### ksqlDB.RestApi.Client v < 2.0.0
   
 You can use the built in `SetBasicAuthCredentials` method for **Basic http authentication** (v2.0.0):
