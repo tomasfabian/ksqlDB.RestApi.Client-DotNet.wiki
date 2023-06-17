@@ -4,6 +4,10 @@
 - Visual Studio 2022
 - .NET 5.0 or higher
 
+Hosted services provide a way to encapsulate background operations and have them managed by the hosting environment in a structured and controlled manner. It enables the execution of asynchronous tasks alongside the main application logic, contributing to the overall responsiveness and efficiency of the application.
+
+To develop a streaming microservice that runs as an `IHostedService`, providing continuous event streaming using a streaming platform or technology, we will employ the `ksqlDB.RestApi.Client` library. This microservice takes advantage of the `IHostedService` interface in .NET to handle the lifecycle management of the microservice within the hosting environment.
+
 1. create a new solution and worker service project
 ```bash
 mkdir ksqlDB.RestApi.Client.Sensors
