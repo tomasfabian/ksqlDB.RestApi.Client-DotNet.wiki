@@ -15,7 +15,7 @@ Add a `nuget.config` file in the root of your project repository:
 dotnet new nugetconfig
 ```
 
-In case that you don't have installed the latest .NET preview version add a `global.json` file with an overridden sdk version of your choice:
+If you haven't installed the latest .NET preview version, you can include a `global.json` file and specify a preferred SDK version for overriding:
 ```bash
 dotnet --list-sdks
 ```
@@ -36,10 +36,10 @@ dotnet new worker -n ksqlDB.RestApi.Client.Sensors
 dotnet sln add ksqlDB.RestApi.Client.Sensors
 ```
 
-Add a reference to the ksqlDB.RestApi.Client NuGet package.
+Add a reference to the `ksqlDB.RestApi.Client` NuGet package.
 
 ```bash
-dotnet add ksqlDB.RestApi.Client.Sensors package ksqlDB.RestApi.Client --version 2.6.0
+dotnet add ksqlDB.RestApi.Client.Sensors package ksqlDB.RestApi.Client --version 3.1.0
 ```
 
 We prepared the basic structure of the solution and therefore we can open it now with Visual Studio:
@@ -47,13 +47,13 @@ We prepared the basic structure of the solution and therefore we can open it now
 ./SensorsStreamProcessor.sln
 ```
 
-**Note:** most of the above mentioned commands could have been achieved directly from Visual Studio.
+**Note:** Most of the above-mentioned commands could have been achieved directly from Visual Studio.
 
 # Register the KSqlDbContext
 
-Add 2 new folders named `KSqlDb` and `Model` where we want to place all our database related code. In VS right click the project with name `KSqlDB.RestApi.Client.Sensors` and select Add->New Folder.
+Add 2 new folders named 'KSqlDb' and 'Model' where we want to place all our database-related code. In Visual Studio right-click the project with the name `KSqlDB.RestApi.Client.Sensors` and select Add->New Folder.
 
-Add a new file `Sensor.cs` in the Model directory using the following code:
+Add a new file `Sensor.cs` in the 'Model' directory using the following code:
 ```C#
 namespace ksqlDB.RestApi.Client.Sensors.Model;
 
@@ -67,7 +67,7 @@ public record Sensor
 }
 ```
 
-Next add a file named `SensorsKSqlDbContext.cs` in the `KSqlDb` directory using the following code:
+Next, add a file named `SensorsKSqlDbContext.cs` in the 'KSqlDb' directory using the following code:
 ```C#
 using ksqlDB.RestApi.Client.KSql.Linq;
 using ksqlDB.RestApi.Client.KSql.Query.Context;
@@ -96,7 +96,7 @@ internal class SensorsKSqlDbContext : KSqlDBContext, ISensorsKSqlDbContext
 }
 ```
 
-`SensorsKSqlDbContext` can be registered now with the `IServiceCollection`. Open `Program.cs` file and edit it with the bellow code:
+`SensorsKSqlDbContext` can be registered now with the `IServiceCollection`. Open `Program.cs` file and edit it with the below code:
 ```C#
 using ksqlDB.RestApi.Client.Sensors;
 using ksqlDB.RestApi.Client.KSql.Query.Options;
@@ -124,8 +124,9 @@ IHost host = Host.CreateDefaultBuilder(args)
 await host.RunAsync();
 ```
 
-# Create a worker with a ksqldb push query
-We are now ready to prepare our first KSqlDb push query. Replace the content of the `Worker.cs` class with the following code:
+# Create a worker with a ksqlDB push query
+We can now proceed to set up our initial `ksqlDB`push query. Simply replace the code within the `Worker.cs` class with the following snippet:
+
 ```C#
 using ksqlDB.RestApi.Client.KSql.Linq;
 using ksqlDB.RestApi.Client.KSql.RestApi;
@@ -195,6 +196,6 @@ internal class Worker : IHostedService
 
 [Create a local KSqlDb server](https://ksqldb.io/quickstart.html) with Docker-desktop or use your existing cluster.
 
-Run the application by pressing F5 in Visual Studio. The application will try to create a sensors stream and subscribe to it.
+Run the application by pressing F5 in Visual Studio. The application will try to create a sensor stream and subscribe to it.
 
 Congratulations! You've just successfully created your stream processor with **ksqlDB.RestApi.Client**.
