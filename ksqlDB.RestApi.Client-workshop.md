@@ -197,6 +197,9 @@ internal class Worker : IHostedService
 
 The `StopAsync` method in the `IHostedService` interface of .NET is responsible for gracefully stopping the hosted service. It is called when the application is shutting down or when the service needs to be stopped due to certain conditions.
 
+If you are working with an `IQbservable<T>` that implements `IDisposable`, you can use the **using operator** to ensure that the observable is properly disposed of when it completes or encounters an error. 
+In this example, the 'subscription' field holds the subscription object returned by the `Subscribe` method of the observable. In the `StopAsync` method, the 'subscription' object is disposed of to release any resources associated with it.
+
 ## Try it out
 
 [Create a local KSqlDb server](https://ksqldb.io/quickstart.html) with Docker-desktop or use your existing cluster.
