@@ -1,5 +1,7 @@
+By **intercepting HTTP requests**, you gain the ability to inspect the data being sent between the client and the server. This can be useful for debugging, logging, or security checks.
+
 ### ksqlDB.RestApi.Client v >= 2.0.0
-From version 2.0.0 you can register arbitrary message handlers in the following manner:
+Starting from version 2.0.0, you have the capability to register custom message handlers in the following way:
 
 ```C#
 internal class DebugHandler : System.Net.Http.DelegatingHandler
@@ -27,7 +29,7 @@ public static void Configure(this IServiceCollection services, string ksqlDbUrl)
 
 ### ksqlDB.RestApi.Client v < 2.0.0
   
-You can use the built in SetBasicAuthCredentials for Basic http authentication (v2.0.0):
+You can use the built in `SetBasicAuthCredentials` method for **Basic http authentication** (v2.0.0):
 ```C#
 string userName = "fred";
 string password = "letmein";
@@ -39,7 +41,7 @@ var options = new KSqlDbContextOptionsBuilder().UseKSqlDb(@"http:\\localhost:808
 await using var context = new KSqlDBContext(options);
 ```
 
-In order to provide other means for http authentications, override DelegatingHandler.SendAsync in the following way and add it to the http client's constructor:
+To enable alternative methods for HTTP authentication, you can override the `DelegatingHandler.SendAsync` method as shown below and include it in the constructor of the HTTP client:
 ```C#
 internal class BearerAuthHandler : DelegatingHandler
 {
@@ -80,7 +82,7 @@ internal class HttpClientFactoryWithBearerAuth : IHttpClientFactory
 
 ```
 
-Override the registration of IHttpClientFactory:
+Override the registration of `IHttpClientFactory`:
 ```C#
 public class KSqlDBContextWithAuth : KSqlDBContext
 {
