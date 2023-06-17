@@ -124,7 +124,7 @@ using ksqlDB.RestApi.Client.Sensors.KSqlDb;
 IHost host = Host.CreateDefaultBuilder(args)
     .ConfigureServices(services =>
     {
-      var ksqlDbUrl = @"http:\\localhost:8088";
+      var ksqlDbUrl = @"http://localhost:8088";
 
       services.AddDbContext<ISensorsKSqlDbContext, SensorsKSqlDbContext>(
         options =>
