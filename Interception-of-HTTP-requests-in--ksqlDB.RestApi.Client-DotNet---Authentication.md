@@ -43,7 +43,7 @@ var options = new KSqlDbContextOptionsBuilder().UseKSqlDb(@"http:\\localhost:808
 await using var context = new KSqlDBContext(options);
 ```
 
-To enable alternative methods for HTTP authentication, you can override the `DelegatingHandler.SendAsync` method as shown below and include it in the constructor of the HTTP client:
+To enable alternative methods for HTTP authentication, you can override the `DelegatingHandler.SendAsync` method as shown below and provide through the constructor of the HTTP client:
 ```C#
 internal class BearerAuthHandler : DelegatingHandler
 {
