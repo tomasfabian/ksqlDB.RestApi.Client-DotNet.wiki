@@ -144,7 +144,9 @@ await host.RunAsync();
 
 In this example, the 'Worker' class implements the `IHostedService` interface. It performs an asynchronous operation to create a `ksqlDB` stream and then **subscribes** to it.
 
-We can now proceed to set up our initial `ksqlDB`push query. Simply replace the code within the `Worker.cs` class with the following snippet:
+The `StartAsync` method performs the necessary initialization tasks when the hosted service starts. It logs a message and creates a Kafka stream in `ksqlDB` based on the provided metadata.
+
+We can now proceed to set up our initial `ksqlDB` push query. Simply replace the code within the `Worker.cs` class with the following snippet:
 
 ```C#
 using ksqlDB.RestApi.Client.KSql.Linq;
