@@ -6,8 +6,6 @@ In the world of stream processing and real-time data analytics, ksqlDB has emerg
 
 `ksqlDB.RestApi.Client` is a .NET package that provides an easy-to-use interface to interact with ksqlDB, the event streaming database from Confluent. It allows .NET developers to query, process, and analyze real-time data using familiar C# syntax and paradigms.
 
-Benefits of Using ksqlDB.RestApi.Client
-
 ## Seamless Integration with .NET
 
 The `ksqlDB.RestApi.Client` package is designed to work seamlessly with .NET, allowing developers to use their existing C# skills and tools. This means you can write and execute ksqlDB queries directly from your .NET applications, without needing to learn a new language or switch to a different development environment.
