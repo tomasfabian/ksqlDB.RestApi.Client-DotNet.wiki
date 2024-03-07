@@ -43,7 +43,7 @@ dotnet sln add ksqlDB.RestApi.Client.Sensors
 Add a reference to the `ksqlDB.RestApi.Client` NuGet package.
 
 ```bash
-dotnet add ksqlDB.RestApi.Client.Sensors package ksqlDB.RestApi.Client --version 3.1.0
+dotnet add ksqlDB.RestApi.Client.Sensors package ksqlDB.RestApi.Client --version 3.6.0
 ```
 
 We prepared the basic structure of the solution and therefore we can open it now with Visual Studio:
@@ -71,7 +71,7 @@ public record Sensor
 }
 ```
 
-In the `KSqlDB.RestApi.Client` library, the `KSqlDBContext` class provides a convenient way to interact with `ksqlDB` and execute queries. The `CreateQueryStream` method of `KSqlDBContext` is used to create a continuous query stream that allows you to receive real-time updates from `ksqlDB` as the query results change.
+In the `KSqlDB.RestApi.Client` library, the `KSqlDBContext` class provides a convenient way to interact with `ksqlDB` and execute push queries. The `CreateQueryStream` method of `KSqlDBContext` is used to create a continuous query stream that allows you to receive real-time updates from `ksqlDB` as the query results change.
 
 Next, add a file named `SensorsKSqlDbContext.cs` in the 'KSqlDb' directory using the following code:
 ```C#
