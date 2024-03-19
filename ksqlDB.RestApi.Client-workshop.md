@@ -43,7 +43,7 @@ dotnet sln add ksqlDB.RestApi.Client.Sensors
 Add a reference to the `ksqlDB.RestApi.Client` NuGet package.
 
 ```bash
-dotnet add ksqlDB.RestApi.Client.Sensors package ksqlDB.RestApi.Client --version 3.6.0
+dotnet add ksqlDB.RestApi.Client.Sensors package ksqlDb.RestApi.Client --version 4.0.0
 ```
 
 We prepared the basic structure of the solution and therefore we can open it now with Visual Studio:
@@ -174,9 +174,8 @@ internal class Worker : IHostedService
   {
     logger.LogInformation("Worker started at: {time}", DateTimeOffset.Now);
     
-    EntityCreationMetadata metadata = new()
+    EntityCreationMetadata metadata = new(KafkaTopic: nameof(Sensor))
     {
-      KafkaTopic = nameof(Sensor),
       Partitions = 3,
       Replicas = 1
     };
