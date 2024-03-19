@@ -74,12 +74,18 @@ public record Sensor
 In the `KSqlDB.RestApi.Client` library, the `KSqlDBContext` class provides a convenient way to interact with `ksqlDB` and execute push queries. The `CreateQueryStream` method of `KSqlDBContext` is used to create a continuous query stream that allows you to receive real-time updates from `ksqlDB` as the query results change.
 
 Next, add a file named `SensorsKSqlDbContext.cs` in the 'KSqlDb' directory using the following code:
+
 ```C#
 using ksqlDB.RestApi.Client.KSql.Linq;
 using ksqlDB.RestApi.Client.KSql.Query.Context;
 using ksqlDB.RestApi.Client.Sensors.Model;
 
 namespace ksqlDB.RestApi.Client.Sensors.KSqlDb;
+
+internal interface ISensorsKSqlDbContext : IKSqlDBContext
+{
+  IQbservable<Sensor> Sensors { get; }
+}
 
 internal class SensorsKSqlDbContext : KSqlDBContext, ISensorsKSqlDbContext
 {
@@ -104,13 +110,6 @@ Extracting an interface from the `KSqlDBContext` class can provide several benef
 - Testability: By extracting an interface, you enable easier **unit testing**. You can create mock or stub implementations of the interface to simulate the behavior of the `KSqlDBContext` without needing a real connection to `ksqlDB`. This allows for more isolated and focused testing of the dependent code.
 
 - Dependency Inversion: By depending on the interface rather than the concrete implementation, you adhere to the **Dependency Inversion Principle**. This principle promotes dependencies on abstractions rather than concrete implementations, which leads to more flexible and maintainable code.
-
-```C#
-internal interface ISensorsKSqlDbContext : IKSqlDBContext
-{
-  IQbservable<Sensor> Sensors { get; }
-}
-```
 
 The `Host.CreateDefaultBuilder` method is a convenient way to create a default `IHostBuilder` instance. It sets up a basic host configuration with sensible defaults, allowing you to quickly bootstrap your application.
 
