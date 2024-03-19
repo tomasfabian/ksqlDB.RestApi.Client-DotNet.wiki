@@ -173,7 +173,7 @@ internal class Worker : IHostedService
   {
     logger.LogInformation("Worker started at: {time}", DateTimeOffset.Now);
     
-    EntityCreationMetadata metadata = new(KafkaTopic: nameof(Sensor))
+    EntityCreationMetadata metadata = new(kafkaTopic: nameof(Sensor))
     {
       Partitions = 3,
       Replicas = 1
