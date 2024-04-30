@@ -71,7 +71,7 @@ public record Sensor
 }
 ```
 
-In the `KSqlDB.RestApi.Client` library, the `KSqlDBContext` class provides a convenient way to interact with `ksqlDB` and execute push queries. The `CreateQueryStream` method of `KSqlDBContext` is used to create a continuous query stream that allows you to receive real-time updates from `ksqlDB` as the query results change.
+In the `KSqlDB.RestApi.Client` library, the `KSqlDBContext` class provides a convenient way to interact with `ksqlDB` and execute push queries. The `CreatePushQuerym` method of `KSqlDBContext` is used to create a continuous query stream that allows you to receive real-time updates from `ksqlDB` as the query results change.
 
 Next, add a file named `SensorsKSqlDbContext.cs` in the 'KSqlDb' directory using the following code:
 
@@ -99,7 +99,7 @@ internal class SensorsKSqlDbContext : KSqlDBContext, ISensorsKSqlDbContext
   {
   }
 
-  public IQbservable<Sensor> Sensors => CreateQueryStream<Sensor>();
+  public IQbservable<Sensor> Sensors => CreatePushQuery<Sensor>();
 }
 ```
 
