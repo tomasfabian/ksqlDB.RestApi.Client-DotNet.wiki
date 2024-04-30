@@ -172,7 +172,7 @@ The class being tested is implemented with the following code:
 
     public IQbservable<ElasticSearchEvent> CreateElasticSearchEventQuery()
     {
-      var query = context.CreateQueryStream<ElasticSearchEvent>()
+      var query = context.CreatePushQuery<ElasticSearchEvent>()
         .Where(p => p.Key != 33);
 
       return query;
